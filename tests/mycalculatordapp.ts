@@ -86,4 +86,19 @@ describe('mycalculatordapp', () => {
       throw error
     }
   })
+
+  it('Divide two number', async () => {
+    
+    try {
+      await program.methods
+        .divide(new anchor.BN(20), new anchor.BN(4))
+        .accounts({ calculator: calculator.publicKey })
+        .rpc()
+      const account = await program.account.calculator.fetch(calculator.publicKey)
+      assert.ok(account.result.eq(new anchor.BN(5)))
+    } catch (error) {
+      console.error("Test Failed", error);
+      throw error
+    }
+  })
 })

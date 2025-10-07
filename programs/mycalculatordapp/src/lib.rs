@@ -36,6 +36,13 @@ pub mod mycalculatordapp {
         calculator.result = num1 * num2;
         Ok(())
     }
+
+    // dividing two number and store in the result blueprint
+    pub fn divide (ctx: Context<Divide>, num1: i64, num2: i64) -> Result<()> {
+        let calculator = &mut ctx.accounts.calculator;
+        calculator.result = num1 / num2;
+        Ok(())
+    }
 }
 //  create a new calculator + someone to pay for it
 #[derive(Accounts)]
@@ -64,6 +71,13 @@ pub struct Substraction<'info> {
 // Room needed to create the action of multiplying
 #[derive(Accounts)]
 pub struct Multiply<'info> {
+    #[account(mut)]
+    pub calculator: Account<'info, Calculator>
+}
+
+// Room needed to create the action of Dividing
+#[derive(Accounts)]
+pub struct Divide<'info> {
     #[account(mut)]
     pub calculator: Account<'info, Calculator>
 }
