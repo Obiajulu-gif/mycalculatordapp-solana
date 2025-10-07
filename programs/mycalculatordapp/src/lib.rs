@@ -22,6 +22,20 @@ pub mod mycalculatordapp {
         calculator.result = num1 + num2;
         Ok(())
     }
+
+    // substracting two number and store in the result blueprint
+    pub fn sub (ctx: Context<Substraction>, num1: i64, num2: i64) -> Result<()> {
+        let calculator = &mut ctx.accounts.calculator;
+        calculator.result = num1 - num2;
+        Ok(())
+    }
+
+    // multiplying two number and store in the result blueprint
+    pub fn mult (ctx: Context<Multiply>, num1: i64, num2: i64) -> Result<()> {
+        let calculator = &mut ctx.accounts.calculator;
+        calculator.result = num1 * num2;
+        Ok(())
+    }
 }
 //  create a new calculator + someone to pay for it
 #[derive(Accounts)]
@@ -36,6 +50,20 @@ pub struct Create<'info> {
 //  Room needed to create the action of adding
 #[derive(Accounts)]
 pub struct Addition<'info> {
+    #[account(mut)]
+    pub calculator: Account<'info, Calculator>
+}
+
+// Room needed to create the action of substracting  
+#[derive(Accounts)]
+pub struct Substraction<'info> {
+    #[account(mut)]
+    pub calculator: Account<'info, Calculator>
+}
+
+// Room needed to create the action of multiplying
+#[derive(Accounts)]
+pub struct Multiply<'info> {
     #[account(mut)]
     pub calculator: Account<'info, Calculator>
 }
